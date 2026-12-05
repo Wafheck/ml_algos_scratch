@@ -1,0 +1,4 @@
+# Official papers are public PDFs (~11 MB) - kept locally, not in the repo
+papers/
+__pycache__/
+.ipynb_checkpoints/
