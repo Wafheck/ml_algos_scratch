@@ -2,9 +2,9 @@
 Day 2 - Random variables, expectation (mean), variance - by simulation. Plain Python.
 
 GUESSES (write them before running anything):
-  1. Average value of a fair die roll, over many rolls:        guess = ___
-  2. Variance of a die roll (how spread out the rolls are):    guess = ___
-  3. On average, how many rolls until you get your first 6?    guess = ___
+  1. Average value of a fair die roll, over many rolls:        guess = (1+2+3+4+5+6)/6
+  2. Variance of a die roll (how spread out the rolls are):    guess = 2.92
+  3. On average, how many rolls until you get your first 6?    guess = 6
 
 Words:
   - Random variable X  = a number that comes out of a random experiment (here: the die face)
@@ -33,6 +33,13 @@ print("E[X] (simulated):", mean)
 # In Python, squaring is  ** 2
 # ---------------------------------------------------------------
 # TODO
+rolls_squared = []
+for i in rolls:
+  rolls_squared.append(i**2)
+squared_mean = sum(rolls_squared) / N
+print("E[X^2] (simulated):", squared_mean)
+variance = (squared_mean) - (mean**2) 
+
 
 
 # ---------------------------------------------------------------
@@ -42,6 +49,7 @@ print("E[X] (simulated):", mean)
 # Does it match Part 2?
 # ---------------------------------------------------------------
 # TODO
+print("Var(X) (simulated): ", variance)
 
 
 # ---------------------------------------------------------------
@@ -55,10 +63,13 @@ for t in range(N):
     while True:
         n_rolls += 1
         if random.randint(1, 6) == 6:
+            counts.append(n_rolls)
             break
     # TODO: store n_rolls in counts
 
 # TODO: print the average of counts
+count_avg = sum(counts) / N
+print("Average rolls for a 6: ", count_avg)
 
 
 # ---------------------------------------------------------------
